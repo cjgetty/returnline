@@ -10,6 +10,7 @@ The reader preview uses a high-contrast palette, larger text, keyboard skip navi
 
 ## Version history
 
+- `0.0.3` — Add a validated New York results CSV importer.
 - `0.0.2` — Accessibility-focused results desk redesign.
 
 ## Product scope
@@ -21,6 +22,7 @@ See [PRODUCT-SPEC.md](./PRODUCT-SPEC.md) for the initial audience, editorial pri
 - SvelteKit and TypeScript for the web application
 - SVG and D3 modules for maps and data graphics
 - Zod for validating incoming data
+- `csv-parse` for the local results import utility
 - PostgreSQL and Drizzle ORM when persistence is introduced
 - Vitest and Playwright for tests
 - AWS infrastructure, added after local replay and publishing workflows are proven
@@ -44,3 +46,13 @@ npm.cmd test
 npm.cmd run lint
 npm.cmd run build
 ```
+
+## Importing the NY-12 results CSV
+
+Download the grand-total CSV from the source linked in [PRODUCT-SPEC.md](./PRODUCT-SPEC.md), then run:
+
+```powershell
+npm.cmd run import:ny-2024-house-12 -- path\to\5610_table.csv
+```
+
+The command selects the Congressional District 12 row, combines repeated candidate columns while retaining their party-line votes, validates the other vote categories against the source total, and prints normalized JSON to standard output. It does not fetch or publish data. Review the output and cross-check it against the certification workbook before updating the committed snapshot.

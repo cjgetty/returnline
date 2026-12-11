@@ -75,6 +75,7 @@ The state results page links to a CSV hosted by its data vendor. Keep both the o
 
 - A reader can distinguish official historical results from synthetic replay data and inspect the source links.
 - Candidate and other vote categories reconcile to the source total.
+- The NY-12 CSV importer reads the two-row party header, selects the district total, preserves fusion-party lines, and rejects invalid or unreconciled totals.
 - Keyboard users can skip to results and reach every control with a visible focus indicator.
 - The reader view reflows at 320px without horizontal scrolling and retains reduced-motion support.
 - A replayed update makes the change and its timestamp visible.
