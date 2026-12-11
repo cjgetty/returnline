@@ -35,6 +35,14 @@ The product should make it easy to answer:
 - Use color with text or shape labels; do not make color the only way to interpret status.
 - Do not describe replay data as live.
 
+## Accessibility and inclusive design
+
+- Use WCAG AA contrast as the baseline: at least 4.5:1 for normal text and 3:1 for meaningful graphical indicators and control boundaries.
+- Make all actions keyboard-operable, provide a visible focus indicator and a skip link, and use semantic elements and accessible names for controls and charts.
+- Target at least 44px for touch controls and preserve access to navigation on small screens.
+- Keep status and candidate identity understandable without color, support reflow at 320px, and respect reduced-motion preferences.
+- Prefer plain language, readable body text, and a clear visual hierarchy.
+
 ## Initial data concepts
 
 - **Race:** stable identifier, office, district or jurisdiction, and status.
@@ -67,6 +75,8 @@ The state results page links to a CSV hosted by its data vendor. Keep both the o
 
 - A reader can distinguish official historical results from synthetic replay data and inspect the source links.
 - Candidate and other vote categories reconcile to the source total.
+- Keyboard users can skip to results and reach every control with a visible focus indicator.
+- The reader view reflows at 320px without horizontal scrolling and retains reduced-motion support.
 - A replayed update makes the change and its timestamp visible.
 - A correction remains traceable to the earlier version.
 - An invalid update is reported and cannot silently replace a valid result.

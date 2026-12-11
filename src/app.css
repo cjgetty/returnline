@@ -1,13 +1,28 @@
 :root {
+	--ink: #101820;
+	--muted: #46545b;
+	--canvas: #f3f5f4;
+	--paper: #ffffff;
+	--rule: #59676e;
+	--cyan: #00b7d5;
+	--cyan-soft: #d9f4f8;
+	--blue: #005d73;
+	--blue-hover: #00485a;
+	--rust: #8a3512;
+	--rust-soft: #fff1e8;
+	--track: #e9edef;
+
 	font-family: Arial, Helvetica, sans-serif;
-	color: #202a27;
-	background: #f3f1e9;
+	color: var(--ink);
+	background: var(--canvas);
 	font-synthesis: none;
 	text-rendering: optimizeLegibility;
 	-webkit-font-smoothing: antialiased;
 	-moz-osx-font-smoothing: grayscale;
 	font-optical-sizing: auto;
 	font-weight: 400;
+	line-height: 1.5;
+	color-scheme: light;
 }
 
 * {
@@ -15,7 +30,7 @@
 }
 
 body {
-	min-width: 320px;
+	min-width: 0;
 	min-height: 100vh;
 	margin: 0;
 }
@@ -30,10 +45,17 @@ button {
 }
 
 a {
-	color: inherit;
+	color: var(--blue);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+:focus-visible {
+	outline: 3px solid var(--ink);
+	outline-offset: 3px;
 }
 
 ::selection {
-	color: #fffdf6;
-	background: #315d50;
+	color: var(--paper);
+	background: var(--blue);
 }

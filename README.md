@@ -4,6 +4,14 @@ Returnline is a civic results desk prototype: a reader-facing election results e
 
 The first release focuses on New York 2024 general-election results and a separate, clearly labeled synthetic replay. The preview includes a normalized New York 12th Congressional District result snapshot linked to its State Board contest page and CSV export. This is a portfolio demonstration, not a live election service.
 
+## Accessibility
+
+The reader preview uses a high-contrast palette, larger text, keyboard skip navigation, visible focus states, touch-sized replay controls, semantic result lists, and reduced-motion support. Accessibility is an ongoing design target, not a claim of full conformance.
+
+## Version history
+
+- `0.0.2` — Accessibility-focused results desk redesign.
+
 ## Product scope
 
 See [PRODUCT-SPEC.md](./PRODUCT-SPEC.md) for the initial audience, editorial principles, data source, and release boundaries.
