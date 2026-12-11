@@ -2,11 +2,11 @@
 
 Returnline is a civic results desk prototype: a reader-facing election results experience paired with tools for reviewing and publishing updates.
 
-The first release will use documented historical results and a clearly labeled replay mode. It is a portfolio demonstration, not a live election service.
+The first release will use certified New York 2024 general-election results and a separate, clearly labeled synthetic replay mode. It is a portfolio demonstration, not a live election service.
 
 ## Project status
 
-The product scope and initial data contract are being defined. See [PRODUCT-SPEC.md](./PRODUCT-SPEC.md) for the first-release boundaries and editorial principles.
+The product scope and initial data contract are being defined. See [PRODUCT-SPEC.md](./PRODUCT-SPEC.md) for the first-release boundaries, source notes, and editorial principles.
 
 ## Planned stack
 

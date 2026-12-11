@@ -18,9 +18,9 @@ The product should make it easy to answer:
 
 ## First-release scope
 
-- One state and a limited set of congressional races.
-- Documented historical results, subject to source selection.
-- A replay mode that simulates updates and is clearly labeled as historical/demo data.
+- New York State and a limited set of 2024 general-election congressional races.
+- Certified final results from the New York State Board of Elections.
+- A separate synthetic replay mode that simulates update handling and is visibly labeled as fictional demo data, not a historical timeline.
 - A reader experience with race list, race detail, state overview, source information, and methodology.
 - A newsroom prototype that displays incoming updates, validation issues, and changes from the previous version.
 - Human review before an update is treated as publishable.
@@ -43,7 +43,14 @@ The product should make it easy to answer:
 - **Update:** source identifier, source timestamp when available, ingestion timestamp, and version.
 - **Review:** validation outcome and human approval state, kept distinct from the race result.
 
-The implementation must not derive reporting progress from vote totals unless the source explicitly defines that calculation. The final schema will be set after selecting a suitable historical source.
+The implementation must not derive reporting progress from vote totals unless the source explicitly defines that calculation. Confirm available fields against the certification workbook before finalizing the ingestion schema.
+
+## Initial source
+
+- [New York State Board of Elections 2024 General Election Results Certification workbook](https://elections.ny.gov/system/files/documents/2024/12/2024-ge-results-certification.xlsx)
+- [New York State Board of Elections election results](https://elections.ny.gov/election-results)
+
+The certification workbook is the source for certified final totals. The synthetic replay is an application demo only and must not be presented as a real sequence of election-night updates.
 
 ## Out of scope for the first release
 
