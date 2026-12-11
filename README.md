@@ -2,7 +2,7 @@
 
 Returnline is a civic results desk prototype: a reader-facing election results experience paired with tools for reviewing and publishing updates.
 
-The first release focuses on certified New York 2024 general-election results and a separate, clearly labeled synthetic replay. This is a portfolio demonstration, not a live election service.
+The first release focuses on New York 2024 general-election results and a separate, clearly labeled synthetic replay. The preview includes a normalized New York 12th Congressional District result snapshot linked to its State Board contest page and CSV export. This is a portfolio demonstration, not a live election service.
 
 ## Product scope
 

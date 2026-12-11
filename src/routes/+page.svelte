@@ -1,11 +1,15 @@
 <script lang="ts">
 	import { resolve } from '$app/paths';
 	import { demoReplay } from '#lib/demo-replay.js';
+	import { ny2024House12 } from '#lib/ny-2024-house-12.js';
 
 	let updateIndex = $state(0);
 	let update = $derived(demoReplay.updates[updateIndex]);
 	let voteTotal = $derived(
 		update.candidates.reduce((total, candidate) => total + candidate.votes, 0)
+	);
+	let officialCandidateVoteTotal = $derived(
+		ny2024House12.candidates.reduce((total, candidate) => total + candidate.votes, 0)
 	);
 
 	const numberFormat = new Intl.NumberFormat('en-US');
@@ -32,7 +36,7 @@
 	<title>Returnline - Results Desk Preview</title>
 	<meta
 		name="description"
-		content="A prototype election results desk with a clearly labeled synthetic replay."
+		content="A prototype election results desk with an official historical result and a separate synthetic replay."
 	/>
 </svelte:head>
 
@@ -54,7 +58,7 @@
 		</a>
 
 		<nav aria-label="Main navigation">
-			<a href={resolve('/#results')} aria-current="page">Results</a>
+			<a href={resolve('/#official-results')} aria-current="page">Results</a>
 			<a href={resolve('/#source-notes')}>Data &amp; methodology</a>
 		</nav>
 
@@ -70,26 +74,89 @@
 			</p>
 		</section>
 
-		<aside class="source-notice" id="source-notes" aria-labelledby="source-title">
-			<div class="source-icon" aria-hidden="true">i</div>
-			<div>
-				<p class="eyebrow">OFFICIAL DATASET</p>
-				<h2 id="source-title">New York 2024 certified results - import pending</h2>
-				<p>
-					The published totals will come from the New York State Board of Elections. No official
-					results are displayed in this preview.
-				</p>
+		<section class="official-results" id="official-results" aria-labelledby="official-race-title">
+			<div class="official-heading">
+				<div>
+					<p class="eyebrow">OFFICIAL RESULTS DATABASE · 2024 GENERAL ELECTION</p>
+					<h2 id="official-race-title">
+						{ny2024House12.race.office}, New York's {ny2024House12.race.district}th District
+					</h2>
+					<p class="official-subtitle">Final result snapshot · November 5, 2024</p>
+				</div>
+				<span class="final-tag">FINAL RESULTS</span>
 			</div>
-			<a
-				class="source-link"
-				href="https://elections.ny.gov/system/files/documents/2024/12/2024-ge-results-certification.xlsx"
-				target="_blank"
-				rel="noreferrer"
-			>
-				View source
-				<span aria-hidden="true">↗</span>
-			</a>
-		</aside>
+
+			<div class="official-total">
+				<span>Total votes in source</span>
+				<strong>{formatNumber(ny2024House12.totalVotes)}</strong>
+			</div>
+
+			<div class="official-candidates" aria-label="Official candidate vote totals">
+				{#each ny2024House12.candidates as candidate, index (candidate.id)}
+					<div class="official-candidate">
+						<div class="official-candidate-heading">
+							<div>
+								<strong>{candidate.name}</strong>
+								<span>{candidate.partyLines.map((line) => line.party).join(' · ')}</span>
+							</div>
+							<div class="official-candidate-total">
+								<strong>{formatNumber(candidate.votes)}</strong>
+								<span>
+									{((candidate.votes / officialCandidateVoteTotal) * 100).toFixed(1)}% of candidate
+									votes
+								</span>
+							</div>
+						</div>
+						<div
+							class="official-vote-track"
+							role="img"
+							aria-label={`${candidate.name}: ${formatNumber(candidate.votes)} votes`}
+						>
+							<span
+								class:second-candidate={index === 1}
+								class="official-vote-fill"
+								style={`--share: ${(candidate.votes / officialCandidateVoteTotal) * 100}%`}
+							></span>
+						</div>
+						{#if candidate.partyLines.length > 1}
+							<p class="party-line-detail">
+								{#each candidate.partyLines as line, lineIndex (line.party)}
+									{#if lineIndex > 0}<span class="party-separator" aria-hidden="true">·</span>{/if}
+									{line.party}: {formatNumber(line.votes)}
+								{/each}
+							</p>
+						{/if}
+					</div>
+				{/each}
+			</div>
+
+			<div class="other-votes">
+				<span>Other source-reported categories</span>
+				<strong>Scattering {formatNumber(ny2024House12.otherVotes.scattering)}</strong>
+				<strong>Blank {formatNumber(ny2024House12.otherVotes.blank)}</strong>
+				<strong>Void {formatNumber(ny2024House12.otherVotes.void)}</strong>
+			</div>
+
+			<div class="official-source" id="source-notes">
+				<p>
+					Candidate shares use only votes for named candidates. The total above also includes
+					scattering, blank, and void votes. Nadler's two party lines are combined for the candidate
+					total and shown separately below it.
+				</p>
+				<div>
+					<!-- eslint-disable svelte/no-navigation-without-resolve -->
+					<!-- These are external source links, not application routes. -->
+					<a href={ny2024House12.source.contestUrl} target="_blank" rel="noreferrer">
+						State contest page <span aria-hidden="true">↗</span>
+					</a>
+					<a href={ny2024House12.source.csvUrl} target="_blank" rel="noreferrer">
+						Grand-total CSV <span aria-hidden="true">↗</span>
+					</a>
+					<!-- eslint-enable svelte/no-navigation-without-resolve -->
+				</div>
+				<span>{ny2024House12.source.label}</span>
+			</div>
+		</section>
 
 		<div class="section-bar" id="results">
 			<div>
@@ -230,11 +297,12 @@
 				<div class="source-status">
 					<div class="status-line">
 						<span class="status-dot" aria-hidden="true"></span>
-						<span>Certified results import</span>
+						<span>Data separation</span>
 					</div>
-					<strong>Not yet connected</strong>
+					<strong>Official result + synthetic replay</strong>
 					<p>
-						Next: inspect the official workbook fields and map them to the validated results model.
+						The historical result is static and linked to its source above. These controls change
+						fictional demo data only.
 					</p>
 				</div>
 			</aside>
@@ -243,7 +311,7 @@
 
 	<footer class="site-footer">
 		<span>RETURNLINE <span aria-hidden="true">/</span> CIVIC RESULTS DESK</span>
-		<span>Prototype · No live election data</span>
+		<span>Prototype · No live election feed</span>
 	</footer>
 </div>
 
@@ -360,57 +428,192 @@
 		line-height: 1.6;
 	}
 
-	.source-notice {
-		display: grid;
-		grid-template-columns: 30px 1fr auto;
-		align-items: center;
-		gap: 15px;
-		margin-bottom: 38px;
-		border: 1px solid #d5d5c9;
-		border-radius: 6px;
-		padding: 18px 20px;
-		background: #eeede5;
+	.official-results {
+		margin-bottom: 40px;
+		border: 1px solid #d9d8d0;
+		border-radius: 7px;
+		padding: 24px;
+		background: #fbfaf6;
 	}
 
-	.source-icon {
-		display: grid;
-		width: 26px;
-		height: 26px;
-		place-items: center;
-		border: 1px solid #858d85;
-		border-radius: 50%;
-		color: #45554d;
-		font-family: Georgia, serif;
-		font-weight: 700;
+	.official-heading {
+		display: flex;
+		align-items: start;
+		justify-content: space-between;
+		gap: 16px;
+		padding-bottom: 18px;
+		border-bottom: 1px solid #e2e1da;
 	}
 
-	.source-notice .eyebrow {
-		margin-bottom: 4px;
+	.official-heading .eyebrow {
+		margin-bottom: 7px;
 	}
 
-	.source-notice h2 {
-		margin-bottom: 3px;
-		font-size: 14px;
-		font-weight: 700;
-	}
-
-	.source-notice p:not(.eyebrow) {
+	.official-heading h2 {
 		margin: 0;
-		color: #606a65;
-		font-size: 12px;
+		font-family: Georgia, 'Times New Roman', serif;
+		font-size: 22px;
+		font-weight: 400;
+		letter-spacing: -0.02em;
+	}
+
+	.official-subtitle {
+		margin: 6px 0 0;
+		color: #68716c;
+		font-size: 11px;
+	}
+
+	.final-tag {
+		flex: 0 0 auto;
+		border: 1px solid #c9c9bd;
+		border-radius: 999px;
+		padding: 7px 10px;
+		color: #59645f;
+		font-size: 9px;
+		font-weight: 800;
+		letter-spacing: 0.08em;
+	}
+
+	.official-total {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		padding: 15px 0;
+		border-bottom: 1px solid #e2e1da;
+	}
+
+	.official-total span,
+	.other-votes > span {
+		color: #68716c;
+		font-size: 10px;
+		font-weight: 800;
+		letter-spacing: 0.07em;
+		text-transform: uppercase;
+	}
+
+	.official-total strong {
+		font-family: 'Courier New', monospace;
+		font-size: 17px;
+	}
+
+	.official-candidates {
+		display: grid;
+		gap: 20px;
+		padding: 20px 0;
+	}
+
+	.official-candidate-heading {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 14px;
+		margin-bottom: 8px;
+	}
+
+	.official-candidate-heading > div:first-child,
+	.official-candidate-total {
+		display: grid;
+		gap: 3px;
+	}
+
+	.official-candidate-heading > div:first-child strong {
+		font-size: 13px;
+	}
+
+	.official-candidate-heading > div:first-child span,
+	.official-candidate-total span,
+	.party-line-detail {
+		color: #68716c;
+		font-size: 10px;
+	}
+
+	.official-candidate-total {
+		text-align: right;
+	}
+
+	.official-candidate-total strong {
+		font-family: 'Courier New', monospace;
+		font-size: 14px;
+	}
+
+	.official-vote-track {
+		overflow: hidden;
+		height: 6px;
+		border-radius: 99px;
+		background: #e8e7df;
+	}
+
+	.official-vote-fill {
+		display: block;
+		width: var(--share);
+		height: 100%;
+		border-radius: inherit;
+		background: #315d50;
+	}
+
+	.official-vote-fill.second-candidate {
+		background: #b87849;
+	}
+
+	.party-line-detail {
+		margin: 6px 0 0;
+	}
+
+	.party-separator {
+		padding: 0 4px;
+	}
+
+	.other-votes {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 8px 18px;
+		border-top: 1px solid #e2e1da;
+		padding: 13px 0;
+	}
+
+	.other-votes > span {
+		flex-basis: 100%;
+	}
+
+	.other-votes strong {
+		font-family: 'Courier New', monospace;
+		font-size: 10px;
+		font-weight: 600;
+	}
+
+	.official-source {
+		display: grid;
+		gap: 8px;
+		border-top: 1px solid #e2e1da;
+		padding-top: 13px;
+	}
+
+	.official-source p {
+		max-width: 760px;
+		margin: 0;
+		color: #68716c;
+		font-size: 10px;
 		line-height: 1.5;
 	}
 
-	.source-link {
-		display: inline-flex;
-		align-items: center;
-		gap: 5px;
+	.official-source > div {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 18px;
+	}
+
+	.official-source a {
 		color: #315d50;
-		font-size: 12px;
+		font-size: 11px;
 		font-weight: 700;
 		text-decoration-thickness: 1px;
 		text-underline-offset: 3px;
-		white-space: nowrap;
+	}
+
+	.official-source > span {
+		color: #68716c;
+		font-size: 9px;
 	}
 
 	.section-bar {
@@ -858,14 +1061,8 @@
 			padding: 38px 0 48px;
 		}
 
-		.source-notice {
-			grid-template-columns: 26px 1fr;
-			padding: 15px;
-		}
-
-		.source-link {
-			grid-column: 2;
-			justify-self: start;
+		.official-results {
+			padding: 18px;
 		}
 
 		.content-grid {
@@ -901,6 +1098,14 @@
 			gap: 10px;
 		}
 
+		.official-results {
+			padding: 15px;
+		}
+
+		.official-heading {
+			display: grid;
+		}
+
 		.synthetic-tag {
 			margin-top: 5px;
 			padding: 6px 7px;
@@ -908,8 +1113,17 @@
 			white-space: nowrap;
 		}
 
+		.final-tag {
+			justify-self: start;
+		}
+
 		.results-card {
 			padding: 17px;
+		}
+
+		.official-candidate-heading {
+			align-items: start;
+			gap: 8px;
 		}
 
 		.card-heading {

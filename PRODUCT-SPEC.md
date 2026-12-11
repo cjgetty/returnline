@@ -47,10 +47,13 @@ The implementation must not derive reporting progress from vote totals unless th
 
 ## Initial source
 
+- [New York State Board of Elections 2024 congressional contest](https://results.elections.ny.gov/contest/5610)
+- [State-linked grand-total CSV export](https://ny.elstats.civera.com/api/download_contest/5610_table.csv?split_party=true&division_type=grand_total), served by the Board's results-data vendor
 - [New York State Board of Elections 2024 General Election Results Certification workbook](https://elections.ny.gov/system/files/documents/2024/12/2024-ge-results-certification.xlsx)
-- [New York State Board of Elections election results](https://elections.ny.gov/election-results)
 
-The certification workbook is the source for certified final totals. The synthetic replay is an application demo only and must not be presented as a real sequence of election-night updates.
+The preview includes a normalized snapshot for the 2024 New York 12th Congressional District contest. Candidate totals combine the Democratic and Working Families party lines for Jerrold L. Nadler; the source-reported party-line totals remain visible. Candidate votes plus scattering, blank, and void categories reconcile to the source's 341,969 total votes. The displayed percentages use only votes for named candidates.
+
+The state results page links to a CSV hosted by its data vendor. Keep both the official contest page and the CSV export in the provenance record. The certification workbook remains a cross-check before describing this specific snapshot as independently verified against the certification document. The synthetic replay is an application demo only and must not be presented as a real sequence of election-night updates.
 
 ## Out of scope for the first release
 
@@ -62,7 +65,8 @@ The certification workbook is the source for certified final totals. The synthet
 
 ## Initial acceptance checks
 
-- A reader can identify the leader, result status, update time, and source for a race.
+- A reader can distinguish official historical results from synthetic replay data and inspect the source links.
+- Candidate and other vote categories reconcile to the source total.
 - A replayed update makes the change and its timestamp visible.
 - A correction remains traceable to the earlier version.
 - An invalid update is reported and cannot silently replace a valid result.
